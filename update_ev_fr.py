@@ -86,9 +86,22 @@ def extract_motorway_ref(nom, adresse):
     return "Route"
 
 
+def parse_tarification_kwh(tarif_str):
+    if not tarif_str:
+        return None
+    s = str(tarif_str).replace(",", ".")
+    # Cherche un prix explicite au kWh (ex: "0.59 €/kWh", "0.49€ / kWh", "0.55 EUR/kWh")
+    m = re.search(r"(\d\.\d{2,3})\s*(?:€|eur|euros?)?\s*/\s*kwh", s, re.IGNORECASE)
+    if m:
+        val = float(m.group(1))
+        if 0.15 <= val <= 1.20:
+            return round(val, 3)
+    return None
+
+
 def main():
     params = urllib.parse.urlencode({
-        "select": "id_station_itinerance,nom_station,nom_enseigne,nom_operateur,adresse_station,consolidated_commune,consolidated_code_postal,consolidated_latitude,consolidated_longitude,puissance_nominale,nbre_pdc,date_maj",
+        "select": "id_station_itinerance,nom_station,nom_enseigne,nom_operateur,adresse_station,consolidated_commune,consolidated_code_postal,consolidated_latitude,consolidated_longitude,puissance_nominale,nbre_pdc,tarification,date_maj",
         "where": "puissance_nominale >= 150 AND consolidated_latitude >= 41.3 AND consolidated_latitude <= 51.2 AND consolidated_longitude >= -5.2 AND consolidated_longitude <= 9.6",
     })
     url = f"{ODRE_EXPORT_URL}?{params}"
@@ -122,6 +135,7 @@ def main():
                 "lon": lon,
                 "max_kw": p,
                 "nb_pdc": 1,
+                "tarif_kwh": parse_tarification_kwh(r.get("tarification")),
                 "maj": str(r.get("date_maj") or "")[:10],
             }
         else:
@@ -129,6 +143,8 @@ def main():
             g["nb_pdc"] += 1
             if p > g["max_kw"]:
                 g["max_kw"] = p
+            if g["tarif_kwh"] is None:
+                g["tarif_kwh"] = parse_tarification_kwh(r.get("tarification"))
 
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
     stations = []
@@ -154,7 +170,7 @@ def main():
             nom = nom[:61].rstrip() + "..."
         max_kw = int(round(g["max_kw"]))
         nb = g["nb_pdc"]
-        price_kwh = EV_PRICE_MAP.get(brand, 0.540)
+        price_kwh = g["tarif_kwh"] if g["tarif_kwh"] is not None else EV_PRICE_MAP.get(brand, 0.540)
 
         brand_counts[brand] = brand_counts.get(brand, 0) + 1
         stations.append({
