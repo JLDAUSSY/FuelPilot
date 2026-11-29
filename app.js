@@ -6089,14 +6089,18 @@ function processStationsOnRoute(route) {
 
   // Détecter si le trajet est un itinéraire autoroutier (A1..A999, AP-, M1..M99, E19..E411, Autobahn/Autoroute...)
   let motorwayDistM = 0;
+  const routeMotorwayRefs = new Set();
   const routeTotalM = route.distance || (totalKm * 1000) || 0;
   if (Array.isArray(route.legs)) {
     route.legs.forEach(leg => {
       (leg.steps || []).forEach(step => {
         const ref = String(step.ref || '');
         const name = String(step.name || '');
-        if (/\b(A\s?\d{1,3}|AP-?\d{1,2}|M\s?\d{1,2}|E\s?\d{2,3})\b/i.test(ref) ||
-            /autoroute|autobahn|autostrad|autopista|autoestrada|motorway|snelweg/i.test(name)) {
+        const refMatches = ref.match(/\b(A\s?\d{1,3}|AP-?\d{1,2}|M\s?\d{1,2}|E\s?\d{2,3})\b/gi);
+        if (refMatches) {
+          refMatches.forEach(rm => routeMotorwayRefs.add(rm.toUpperCase().replace(/\s+/g, '')));
+        }
+        if (refMatches || /autoroute|autobahn|autostrad|autopista|autoestrada|motorway|snelweg/i.test(name)) {
           motorwayDistM += (step.distance || 0);
         }
       });
@@ -6162,12 +6166,18 @@ function processStationsOnRoute(route) {
 
     if (minDist <= stationToleranceKm) {
       // Sur un trajet autoroutier, exclure strictement les stations hors autoroute si "Stations à la sortie" n'est pas coché
-      // En mode Électrique, ne garder sans la case que les vrais hubs situés sur aire d'autoroute (autoroute !== 'Route')
+      // En mode Électrique, ne garder sans la case que les vrais hubs situés sur une autoroute empruntée par le trajet
+      const evAutRef = String(s.autoroute || '').toUpperCase().replace(/\s+/g, '');
+      const isExplicitOtherMotorway = Boolean(s.ev_only && /^A\d{1,3}$/.test(evAutRef) && routeMotorwayRefs.size > 0 && !routeMotorwayRefs.has(evAutRef));
+      if (!includeExit && isExplicitOtherMotorway) {
+        return;
+      }
       const isMotorwayEvHub = Boolean(
         selectedFuel === 'elec' &&
         s.ev_only &&
         s.autoroute && s.autoroute !== 'Route' &&
-        minDist <= 0.65
+        !isExplicitOtherMotorway &&
+        minDist <= 0.55
       );
       if (!includeExit && isMotorwayRoute && isRoadsideNonHighway && !isMotorwayEvHub) {
         return;
@@ -6250,6 +6260,21 @@ function processStationsOnRoute(route) {
       if (skipIndices.has(j)) continue;
       const s2 = matched[j];
       if (s2.distOnRoute - s1.distOnRoute > 0.8) break; // beyond 800m
+      // Déduplication en mode Électrique : éviter qu'un hub IRVE ev_only ne double l'aire d'autoroute déjà présente au même km
+      if (selectedFuel === 'elec' && (s1.ev_only !== s2.ev_only)) {
+        const existingSt = s1.ev_only ? s2 : s1;
+        const evHub = s1.ev_only ? s1 : s2;
+        if (!existingSt.isExitStation && !evHub.isExitStation) {
+          if (!existingSt.ev_operator && evHub.ev_operator) {
+            existingSt.ev_operator = evHub.ev_operator;
+            existingSt.ev_power_kw = evHub.ev_power_kw;
+            existingSt.ev_price_live = evHub.ev_price_live;
+            if (evHub.prix && evHub.prix.elec) existingSt.prix.elec = evHub.prix.elec;
+          }
+          skipIndices.add(s1.ev_only ? i : j);
+          continue;
+        }
+      }
       if (s1.autoroute && s2.autoroute && s1.autoroute === s2.autoroute && s1.autoroute !== 'Route' &&
           !s1.isExitStation && !s2.isExitStation && !s1._isDoubleSens && !s2._isDoubleSens) {
         if (!isUkRoute) {

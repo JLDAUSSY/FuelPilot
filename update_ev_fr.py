@@ -76,12 +76,22 @@ def normalize_ev_brand(enseigne, operateur, nom):
     return "Recharge Rapide"
 
 
+NON_MOTORWAY_RE = re.compile(
+    r"covoiturage|garage|concession|renault|dacia|peugeot|citroen|citroën|volkswagen|audi|bmw|mercedes|toyota|ford|"
+    r"h[oô]tel|ibis|novotel|b&b|campanile|kyriad|carrefour|leclerc|intermarch|auchan|lidl|super\s*u|hyper\s*u|brico|"
+    r"decathlon|d[eé]cathlon|mcdonald|burger\s*king|zone\s*commerciale|centre\s*commercial|parking\s+public|mairie|gare\b",
+    re.IGNORECASE,
+)
+
+
 def extract_motorway_ref(nom, adresse):
     blob = f"{nom or ''} {adresse or ''}"
+    if NON_MOTORWAY_RE.search(blob):
+        return "Route"
     m = re.search(r"\b(A\s?\d{1,3})\b", blob, re.IGNORECASE)
     if m:
         return m.group(1).upper().replace(" ", "")
-    if re.search(r"\b(aire|autoroute|péage|peage)\b", blob, re.IGNORECASE):
+    if re.search(r"\baire\s+d['’e]|\baire\s+du\b|\baire\s+des\b|\baire\s+de\s+la\b|\bautoroute\b", blob, re.IGNORECASE):
         return "Autoroute"
     return "Route"
 
