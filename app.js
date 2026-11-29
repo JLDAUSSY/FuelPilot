@@ -6161,8 +6161,13 @@ function processStationsOnRoute(route) {
 
     if (minDist <= stationToleranceKm) {
       // Sur un trajet autoroutier, exclure strictement les stations hors autoroute si "Stations à la sortie" n'est pas coché
-      // Exception : en mode Électrique, garder les hubs haute puissance situés directement sur l'autoroute / aire de repos (<= 450 m)
-      const isMotorwayEvHub = Boolean(selectedFuel === 'elec' && s.ev_only && (s.autoroute !== 'Route' || minDist <= 0.45));
+      // En mode Électrique, ne garder sans la case que les vrais hubs situés sur aire d'autoroute (autoroute !== 'Route')
+      const isMotorwayEvHub = Boolean(
+        selectedFuel === 'elec' &&
+        s.ev_only &&
+        s.autoroute && s.autoroute !== 'Route' &&
+        minDist <= 0.65
+      );
       if (!includeExit && isMotorwayRoute && isRoadsideNonHighway && !isMotorwayEvHub) {
         return;
       }
@@ -6172,9 +6177,11 @@ function processStationsOnRoute(route) {
       }
 
       const sensLow = (s.sens || '').toLowerCase();
-      // Exit stations accessible via interchange roundabouts in both directions,
-      // and bidirectional service areas across Europe (ambos, beide, double, nord/süd, etc.)
-      const isDoubleSens = /double|deux sens|2 sens|ambos|beide|entrambi|both|tous sens|nord\/süd|ost\/west/i.test(sensLow) || isExit;
+      // Pour les hubs EV sur autoroute, respecter le sens de circulation (côté droit) afin d'exclure les aires d'en face
+      const isExplicitDoubleSensName = /double\s*sens|2\s*sens|deux\s*sens|bidirection/i.test(`${s.nom || ''} ${s.adresse || ''}`);
+      const isDoubleSens = isMotorwayEvHub
+        ? isExplicitDoubleSensName
+        : (/double|deux sens|2 sens|ambos|beide|entrambi|both|tous sens|nord\/süd|ost\/west/i.test(sensLow) || isExit);
 
       const isUk = s.pays === 'GB';
       // In Continental Europe (right-hand drive):
