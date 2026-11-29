@@ -7055,3 +7055,19 @@ header {
     flex-shrink: 0 !important;
   }
 }
+
+
+/* Indicative / estimated price badge (v9.9.44) */
+.price-est-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.48);
+  white-space: nowrap;
+}

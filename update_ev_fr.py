@@ -181,6 +181,7 @@ def main():
             "ev_operator": brand,
             "ev_power_kw": max_kw,
             "ev_pdc_count": nb,
+            "ev_price_live": bool(g["tarif_kwh"] is not None),
             "enseigne": brand,
             "nom": nom,
             "autoroute": autoroute,

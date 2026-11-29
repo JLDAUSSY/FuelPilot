@@ -3863,6 +3863,7 @@ async function maybeLoadFrenchEvStations() {
       nearExisting.ev_operator = ev.ev_operator || ev.enseigne;
       nearExisting.ev_power_kw = ev.ev_power_kw;
       nearExisting.ev_pdc_count = ev.ev_pdc_count;
+      nearExisting.ev_price_live = Boolean(ev.ev_price_live);
       if (!nearExisting.prix) nearExisting.prix = {};
       if (ev.prix && ev.prix.elec) nearExisting.prix.elec = ev.prix.elec;
       return;
@@ -7083,6 +7084,8 @@ function renderCurrentRouteStations() {
     const isCH = st.pays === 'CH' || st.devise === 'CHF';
     const isNativeCase = st.pays === 'GB' || st.pays === 'DE';
     const isElec = selectedFuel === 'elec';
+    const isPriceEst = isStationPriceEstimated(st, selectedFuel);
+    const estPrefix = isPriceEst ? '~' : '';
     const fuelPrice = (selectedFuel !== 'all') ? getFuelPrice(st.prix, selectedFuel) : (st.prix ? Object.values(st.prix)[0] : null);
     const isCheapest = fuelPrice && fuelPrice === lowestPrice;
     const brandClass = getBrandClass(st.enseigne);
@@ -7091,8 +7094,8 @@ function renderCurrentRouteStations() {
       : (tr.fuelUnavailable || 'Indispo');
     const pinPriceDisplay = fuelPrice 
       ? (isElec 
-          ? `${fuelPrice.toFixed(3)}${isUK ? '£' : (isCH ? ' CHF' : '€')}/kWh` 
-          : (isUK ? `£${fuelPrice.toFixed(3)}` : (isCH ? `${fuelPrice.toFixed(3)} CHF` : `${fuelPrice.toFixed(3)}€`))) 
+          ? `${estPrefix}${fuelPrice.toFixed(3)}${isUK ? '£' : (isCH ? ' CHF' : '€')}/kWh` 
+          : `${estPrefix}${isUK ? `£${fuelPrice.toFixed(3)}` : (isCH ? `${fuelPrice.toFixed(3)} CHF` : `${fuelPrice.toFixed(3)}€`)}`) 
       : renderCrossedFuelHtml(shortUnavailFuel, true);
 
     const exitPinClass = st.isExitStation ? 'exit-pin' : '';
@@ -7172,7 +7175,7 @@ function renderCurrentRouteStations() {
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; font-size:0.8rem; margin-bottom:8px;">
-          ${renderPopupPrices(st.prix, selectedFuel, st.pays, st.maj)}
+          ${renderPopupPrices(st.prix, selectedFuel, st.pays, st.maj, isPriceEst)}
         </div>
 
         <div class="popup-opening-hours">
@@ -7262,7 +7265,7 @@ function renderCurrentRouteStations() {
       </div>
 
       <div class="prices-container">
-        ${renderCardPrices(st.prix, selectedFuel, isCheapest, st.pays, st.maj)}
+        ${renderCardPrices(st.prix, selectedFuel, isCheapest, st.pays, st.maj, isPriceEst)}
       </div>
       ${(st.pays === 'BE' || (st.pays === 'DE' && !st.live)) ? `<div style="font-size:0.68rem; color:#94a3b8; margin-top:3px;">${t().estimatedPrice}</div>` : ''}
       ${(st.pays === 'DE' && st.live) ? `<div style="font-size:0.66rem; color:#94a3b8; margin-top:3px;">MTS-K · <a href="https://www.tankerkoenig.de" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" style="color:#7dd3fc;">Tankerkönig</a> (CC BY 4.0)</div>` : ''}
@@ -7797,16 +7800,50 @@ function renderCrossedFuelHtml(fuelName, compact = false) {
   return `<span class="${cls}" title="${safeName} non disponible"><span class="fuel-crossed-text">${safeName}</span><svg class="fuel-red-cross-svg" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><line x1="4" y1="4" x2="96" y2="28" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round"/><line x1="96" y1="4" x2="4" y2="28" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round"/></svg></span>`;
 }
 
-function renderCardPrices(prices, featuredFuel, isCheapest, pays, maj) {
+// Détermine si le prix affiché pour une station/carburant est indicatif (estimé) ou officiel (live)
+function isStationPriceEstimated(st, fuelKey) {
+  if (!st) return false;
+  if (fuelKey === 'elec') {
+    return !Boolean(st.ev_price_live);
+  }
+  if (st.estimated === true) return true;
+  if (st.live === true) return false;
+  const p = (st.pays || 'FR').toUpperCase();
+  // Pays dont la base statique repose sur des barèmes/plafonds indicatifs tant qu'un prix live n'a pas été injecté
+  if (['BE', 'NL', 'CH', 'LU', 'SI', 'HR', 'DE'].includes(p)) return true;
+  if (p === 'GB' && String(st.id || '').startsWith('GB-MSA-')) return true;
+  return false;
+}
+
+function getIndicativeBadgeLabel() {
+  const labels = {
+    fr: '~ Indicatif',
+    en: '~ Est.',
+    de: '~ Richtpreis',
+    it: '~ Indicativo',
+    es: '~ Indicativo',
+    nl: '~ Richtprijs',
+    pt: '~ Indicativo',
+    sl: '~ Okvirna',
+    hr: '~ Okvirna'
+  };
+  return labels[currentLang] || labels.fr;
+}
+
+function renderCardPrices(prices, featuredFuel, isCheapest, pays, maj, isEstimated = false) {
   const isUK = pays === 'GB';
   const isElec = featuredFuel === 'elec';
   const isCH = pays === 'CH';
+  const estPrefix = isEstimated ? '~ ' : '';
   const formatPrice = (val) => {
-    if (isElec) return isUK ? `${val.toFixed(3)} £/kWh` : (isCH ? `${val.toFixed(3)} CHF/kWh` : `${val.toFixed(3)} €/kWh`);
-    return isUK ? `£${val.toFixed(3)}` : (isCH ? `${val.toFixed(3)} CHF` : `${val.toFixed(3)} €`);
+    if (isElec) return `${estPrefix}${isUK ? `${val.toFixed(3)} £/kWh` : (isCH ? `${val.toFixed(3)} CHF/kWh` : `${val.toFixed(3)} €/kWh`)}`;
+    return `${estPrefix}${isUK ? `£${val.toFixed(3)}` : (isCH ? `${val.toFixed(3)} CHF` : `${val.toFixed(3)} €`)}`;
   };
   const majFormatted = formatPriceMaj(maj);
   const fuelIcon = isElec ? '⚡' : '⛽';
+  const estBadgeHtml = isEstimated
+    ? `<span class="price-est-badge" title="Tarif indicatif de référence, à vérifier sur place">${getIndicativeBadgeLabel()}</span>`
+    : (majFormatted ? `<span class="price-maj-time" title="${t().verifiedAt} ${maj}">🕒 ${majFormatted}</span>` : '');
 
   if (!prices || Object.keys(prices).length === 0) {
     return `
@@ -7832,7 +7869,7 @@ function renderCardPrices(prices, featuredFuel, isCheapest, pays, maj) {
           </div>
           <div class="single-fuel-price">
             <span class="price-val-large ${isCheapest ? 'cheapest' : ''}">${formatPrice(p)}</span>
-            ${majFormatted ? `<span class="price-maj-time" title="${t().verifiedAt} ${maj}">🕒 ${majFormatted}</span>` : ''}
+            ${estBadgeHtml}
           </div>
         </div>
       `;
@@ -7872,16 +7909,20 @@ function renderCardPrices(prices, featuredFuel, isCheapest, pays, maj) {
 }
 
 // Render prices in marker popup
-function renderPopupPrices(prices, featuredFuel, pays, maj) {
+function renderPopupPrices(prices, featuredFuel, pays, maj, isEstimated = false) {
   const isUK = pays === 'GB';
   const isElec = featuredFuel === 'elec';
   const isCH = pays === 'CH';
+  const estPrefix = isEstimated ? '~ ' : '';
   const formatPrice = (val) => {
-    if (isElec) return isUK ? `${val.toFixed(3)} £/kWh` : (isCH ? `${val.toFixed(3)} CHF/kWh` : `${val.toFixed(3)} €/kWh`);
-    return isUK ? `£${val.toFixed(3)}` : (isCH ? `${val.toFixed(3)} CHF` : `${val.toFixed(3)} €`);
+    if (isElec) return `${estPrefix}${isUK ? `${val.toFixed(3)} £/kWh` : (isCH ? `${val.toFixed(3)} CHF/kWh` : `${val.toFixed(3)} €/kWh`)}`;
+    return `${estPrefix}${isUK ? `£${val.toFixed(3)}` : (isCH ? `${val.toFixed(3)} CHF` : `${val.toFixed(3)} €`)}`;
   };
   const majFormatted = formatPriceMaj(maj);
   const fuelIcon = isElec ? '⚡' : '⛽';
+  const estPopupMeta = isEstimated
+    ? `<span class="price-est-badge" title="Tarif indicatif de référence">${getIndicativeBadgeLabel()}</span>`
+    : (majFormatted ? `<span class="price-maj-time" style="font-size:0.7rem;" title="${t().verifiedAt} ${maj}">🕒 ${majFormatted}</span>` : '');
 
   if (!prices) return `<span>${t().noPrice}</span>`;
   if (featuredFuel && featuredFuel !== 'all') {
@@ -7898,7 +7939,7 @@ function renderPopupPrices(prices, featuredFuel, pays, maj) {
           <span style="color: ${labelColor}; font-size: 0.85rem; font-weight: 700;">${fuelIcon} ${fuelName}</span>
           <div style="display:flex; align-items:center; gap:8px;">
             <b style="color: #ffffff; font-size: 1.15rem; font-family: monospace;">${formatPrice(p)}</b>
-            ${majFormatted ? `<span class="price-maj-time" style="font-size:0.7rem;" title="${t().verifiedAt} ${maj}">🕒 ${majFormatted}</span>` : ''}
+            ${estPopupMeta}
           </div>
         </div>
       `;
