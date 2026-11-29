@@ -7113,7 +7113,8 @@ function renderCurrentRouteStations() {
     const estPrefix = isPriceEst ? '~' : '';
     const fuelPrice = (selectedFuel !== 'all') ? getFuelPrice(st.prix, selectedFuel) : (st.prix ? Object.values(st.prix)[0] : null);
     const isCheapest = fuelPrice && fuelPrice === lowestPrice;
-    const brandClass = getBrandClass(st.enseigne);
+    const pinBrandLabel = isElec ? getEvOperatorLabel(st) : formatPinBrandLabel(st);
+    const brandClass = getBrandClass(isElec ? pinBrandLabel : st.enseigne);
     const shortUnavailFuel = (selectedFuel && selectedFuel !== 'all')
       ? getFuelLabel(selectedFuel, st.pays).replace(/^[⚡⛽]\s*/, '')
       : (tr.fuelUnavailable || 'Indispo');
@@ -7125,7 +7126,6 @@ function renderCurrentRouteStations() {
 
     const exitPinClass = st.isExitStation ? 'exit-pin' : '';
     const exitPinIcon = st.isExitStation ? '🚪 ' : '';
-    const pinBrandLabel = formatPinBrandLabel(st);
 
     // Create Map Marker Pin (full brand name, auto-width pill, never truncated to "Stati")
     const pinHtml = `
@@ -7262,7 +7262,7 @@ function renderCurrentRouteStations() {
             ${cachedWeather ? `${cachedWeather.icon} ${cachedWeather.temp}°C` : '🌤️ --°C'}
           </span>
           <div class="station-logo-badge" title="${pinBrandLabel}">
-            ${getBrandLogoSvg(st.enseigne)}
+            ${getBrandLogoSvg(isElec ? pinBrandLabel : st.enseigne)}
           </div>
           ${!st.isExitStation && pkBadgeLabel ? `
             <span class="pk-marker-badge">
