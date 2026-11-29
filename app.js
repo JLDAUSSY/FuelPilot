@@ -692,7 +692,12 @@ function getStationBrandsAndServices(st) {
 
   // 3. EV Charging hub operator (only if electric or all fuels)
   if (!isThermalFuel && st.prix && st.prix.elec > 0) {
-    if (fullText.includes('tesla') || ens.includes('tesla')) {
+    if (st.ev_operator) {
+      const kwSuffix = st.ev_power_kw ? ` ${st.ev_power_kw}kW` : '';
+      addItem(`${st.ev_operator}${kwSuffix}`, '⚡', 'amenity-ev', true);
+    } else if (fullText.includes('engie') || fullText.includes('vianeo') || ens.includes('engie') || ens.includes('vianeo')) {
+      addItem('ENGIE Vianeo 300kW', '⚡', 'amenity-ev', true);
+    } else if (fullText.includes('tesla') || ens.includes('tesla')) {
       addItem('Tesla Supercharger', '⚡', 'amenity-ev', true);
     } else if (fullText.includes('fulli') || ens.includes('fulli')) {
       addItem('Fulli Ultra-rapide', '⚡', 'amenity-ev', true);
@@ -3649,11 +3654,14 @@ async function loadStationsData() {
       });
       const isMotorwayArea = nomLower.includes('aire ') || nomLower.startsWith('aire') ||
                              addrLower.includes('autoroute') || addrLower.includes(' aire ') ||
-                             s.type === 'autoroute' || Boolean(s.displayedPk);
+                             s.type === 'autoroute' || Boolean(s.displayedPk) || Boolean(s.pk) || Boolean(s.pk_text) ||
+                             Boolean(s.autoroute && s.autoroute !== 'Route');
                              
       if (hasExplicitEv || (isMotorwayArea && s.pays === 'FR')) {
         if (!s.prix.elec) {
-          if (ensLower.includes('tesla') || nomLower.includes('tesla')) {
+          if (ensLower.includes('engie') || nomLower.includes('engie') || nomLower.includes('vianeo')) {
+            s.prix.elec = 0.590; // ENGIE Vianeo
+          } else if (ensLower.includes('tesla') || nomLower.includes('tesla')) {
             s.prix.elec = 0.390; // Tesla Supercharger
           } else if (ensLower.includes('fulli') || nomLower.includes('fulli')) {
             s.prix.elec = 0.450; // APRR / Fulli
@@ -3801,6 +3809,76 @@ function normalizeStationBrand(st) {
   return b;
 }
 
+// Resolve EV operator label when Electric (kWh) mode is active
+function getEvOperatorLabel(st) {
+  if (!st) return 'Recharge Rapide';
+  if (st.ev_operator) return st.ev_operator;
+  const full = `${st.enseigne || ''} ${st.nom || ''} ${st.adresse || ''}`.toLowerCase();
+  if (full.includes('engie') || full.includes('vianeo')) return 'ENGIE Vianeo';
+  if (full.includes('tesla')) return 'Tesla';
+  if (full.includes('fastned')) return 'Fastned';
+  if (full.includes('electra')) return 'Electra';
+  if (full.includes('ionity')) return 'Ionity';
+  if (full.includes('allego')) return 'Allego';
+  if (full.includes('fulli')) return 'Fulli';
+  if (full.includes('total')) return 'TotalEnergies';
+  if (full.includes('shell')) return 'Shell Recharge';
+  if (st.pays === 'GB') return 'Gridserve';
+  if (st.pays === 'DE') return 'EnBW';
+  if (st.pays === 'IT') return 'Free To X';
+  if (st.pays === 'ES') return 'Iberdrola';
+  return 'Ionity';
+}
+
+function getEffectiveStationBrand(st) {
+  return (selectedFuel === 'elec') ? getEvOperatorLabel(st) : normalizeStationBrand(st);
+}
+
+// On-demand loader for French IRVE high-power EV hubs (>= 150 kW: ENGIE Vianeo, Ionity, Fastned, Tesla, Electra...)
+let frEvStationsLoaded = false;
+let frEvStationsLoadingPromise = null;
+
+async function maybeLoadFrenchEvStations() {
+  if (selectedFuel !== 'elec' || frEvStationsLoaded) return;
+  if (!frEvStationsLoadingPromise) {
+    frEvStationsLoadingPromise = fetch('stations_ev_fr.json?v=9.9.42')
+      .then(r => r.ok ? r.json() : [])
+      .catch(() => []);
+  }
+  const evList = await frEvStationsLoadingPromise;
+  if (frEvStationsLoaded) return;
+  if (!Array.isArray(evList) || evList.length === 0) return;
+
+  frEvStationsLoaded = true;
+  const existingIds = new Set(allStations.map(s => String(s.id)));
+  const existingFr = allStations.filter(s => s.pays === 'FR' && !s.ev_only);
+
+  evList.forEach(ev => {
+    if (!ev || !ev.id || typeof ev.lat !== 'number' || typeof ev.lon !== 'number') return;
+    if (existingIds.has(String(ev.id))) return;
+
+    // Enrichir l'aire autoroutière existante si un hub IRVE (ex. ENGIE Vianeo) est situé dessus (< 300 m)
+    const nearExisting = existingFr.find(e => Math.abs(e.lat - ev.lat) < 0.0028 && Math.abs(e.lon - ev.lon) < 0.0038);
+    if (nearExisting && !nearExisting.ev_operator) {
+      nearExisting.ev_operator = ev.ev_operator || ev.enseigne;
+      nearExisting.ev_power_kw = ev.ev_power_kw;
+      nearExisting.ev_pdc_count = ev.ev_pdc_count;
+      if (!nearExisting.prix) nearExisting.prix = {};
+      if (ev.prix && ev.prix.elec) nearExisting.prix.elec = ev.prix.elec;
+      return;
+    }
+
+    existingIds.add(String(ev.id));
+    allStations.push(ev);
+  });
+
+  if (activeRouteData) {
+    processStationsOnRoute(activeRouteData);
+  } else {
+    populateBrandFilter();
+  }
+}
+
 // Update the multi-select brand trigger button label & "All" checkbox state
 function updateBrandMultiSelectUI() {
   const btn = document.getElementById('select-brand');
@@ -3849,7 +3927,12 @@ function populateBrandFilter() {
 
   const counts = {};
   pool.forEach(s => {
-    const b = normalizeStationBrand(s);
+    if (selectedFuel === 'elec') {
+      if (!s.prix || !(s.prix.elec > 0)) return;
+    } else if (s.ev_only) {
+      return;
+    }
+    const b = getEffectiveStationBrand(s);
     counts[b] = (counts[b] || 0) + 1;
   });
   lastBrandCounts = counts;
@@ -4964,9 +5047,24 @@ function setupEventListeners() {
   if (fuelSelect) {
     fuelSelect.value = selectedFuel;
     fuelSelect.addEventListener('change', (e) => {
+      const prevFuel = selectedFuel;
       selectedFuel = e.target.value;
       fuelSelect.classList.remove('input-attention-pulse');
-      renderCurrentRouteStations();
+      const toggledElecMode = (prevFuel === 'elec') !== (selectedFuel === 'elec');
+      if (toggledElecMode) {
+        selectedBrands.clear();
+        if (selectedFuel === 'elec') {
+          maybeLoadFrenchEvStations(activeRouteData);
+        }
+        if (activeRouteData) {
+          processStationsOnRoute(activeRouteData);
+        } else {
+          populateBrandFilter();
+          renderCurrentRouteStations();
+        }
+      } else {
+        renderCurrentRouteStations();
+      }
     });
   }
 
@@ -6008,6 +6106,10 @@ function processStationsOnRoute(route) {
   const matched = [];
 
   allStations.forEach(s => {
+    // Ne jamais mélanger les hubs 100% électriques dans un trajet essence/gazole
+    if (s.ev_only && selectedFuel !== 'elec') {
+      return;
+    }
     // Fast bbox check
     if (s.lon < minLon - bboxPad || s.lon > maxLon + bboxPad ||
         s.lat < minLat - bboxPad || s.lat > maxLat + bboxPad) {
@@ -6059,10 +6161,12 @@ function processStationsOnRoute(route) {
 
     if (minDist <= stationToleranceKm) {
       // Sur un trajet autoroutier, exclure strictement les stations hors autoroute si "Stations à la sortie" n'est pas coché
-      if (!includeExit && isMotorwayRoute && isRoadsideNonHighway) {
+      // Exception : en mode Électrique, garder les hubs haute puissance situés directement sur l'autoroute / aire de repos (<= 450 m)
+      const isMotorwayEvHub = Boolean(selectedFuel === 'elec' && s.ev_only && (s.autoroute !== 'Route' || minDist <= 0.45));
+      if (!includeExit && isMotorwayRoute && isRoadsideNonHighway && !isMotorwayEvHub) {
         return;
       }
-      const isExit = Boolean(isExitCandidate && (minDist > 0.35 || s.is_exit_station || (isMotorwayRoute && isRoadsideNonHighway)));
+      const isExit = Boolean(!isMotorwayEvHub && isExitCandidate && (minDist > 0.35 || s.is_exit_station || (isMotorwayRoute && isRoadsideNonHighway)));
       if (!includeExit && isExit) {
         return; // Exclude exit stations when user has not checked the toggle
       }
@@ -6171,6 +6275,7 @@ function processStationsOnRoute(route) {
   maybeLoadSpainCorridorStations(route, coords);
   maybeLoadAustriaCorridorStations(route, coords, cumDist);
   maybeLoadUkCorridorStations(route, coords);
+  if (selectedFuel === 'elec' && !frEvStationsLoaded) maybeLoadFrenchEvStations();
   maybeLoadEuropeanOsmCorridorStations(route, coords, cumDist);
 }
 
@@ -6848,16 +6953,18 @@ function renderCurrentRouteStations() {
     candidateStations = candidateStations.filter(s => s.distOnRoute >= (userProgressionKmOnRoute - 0.3));
   }
 
-  // Filter by brand
+  // Filter by brand (EV operator in electric mode, petroleum brand otherwise)
   let filtered = candidateStations;
   if (selectedFuel === 'elec') {
     filtered = filtered.filter(s => {
       const p = getFuelPrice(s.prix, 'elec');
       return p !== null && p > 0;
     });
+  } else {
+    filtered = filtered.filter(s => !s.ev_only);
   }
   if (selectedBrands.size > 0) {
-    filtered = filtered.filter(s => selectedBrands.has(normalizeStationBrand(s)));
+    filtered = filtered.filter(s => selectedBrands.has(getEffectiveStationBrand(s)));
   }
 
   // Find lowest price for selected fuel among candidate stations
