@@ -124,7 +124,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-17 00:01:00"
+    "maj": "2026-12-17 16:01:49"
   },
   {
     "id": 13320005,
@@ -222,6 +222,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": null,
@@ -573,7 +574,7 @@
     "lon": 2.98637,
     "pk_text": null,
     "prix": {
-      "gazole": 2.189,
+      "gazole": 2.139,
       "gplc": 1.177,
       "e10": 2.089,
       "sp98": 2.189
@@ -596,7 +597,7 @@
       "Espace bébé"
     ],
     "pays": "FR",
-    "maj": "2026-11-27 13:37:10"
+    "maj": "2026-12-17 15:22:45"
   },
   {
     "id": 1390011,
@@ -713,7 +714,7 @@
       "Automate CB 24/24"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 18:15:00"
+    "maj": "2026-12-17 11:31:00"
   },
   {
     "id": 30126008,
@@ -929,7 +930,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 14:00:00"
+    "maj": "2026-12-17 14:00:00"
   },
   {
     "id": 39700015,
@@ -1203,7 +1204,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-11-27 07:18:29"
+    "maj": "2026-12-17 15:07:22"
   },
   {
     "id": 53270002,
@@ -1243,7 +1244,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 14:00:00"
+    "maj": "2026-12-17 14:00:00"
   },
   {
     "id": 54700011,
@@ -1283,7 +1284,7 @@
       "Wifi"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 14:00:00"
+    "maj": "2026-12-17 14:00:00"
   },
   {
     "id": 13650003,
@@ -1475,7 +1476,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 14:00:00"
+    "maj": "2026-12-17 14:00:00"
   },
   {
     "id": 38330006,
@@ -1573,9 +1574,9 @@
     "lon": 2.24,
     "pk_text": null,
     "prix": {
-      "gazole": 2.386,
-      "e10": 2.16,
-      "sp98": 2.26
+      "gazole": 2.369,
+      "e10": 2.113,
+      "sp98": 2.213
     },
     "ruptures": [],
     "services": [
@@ -1592,7 +1593,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-11 07:01:00"
+    "maj": "2026-12-17 12:41:00"
   },
   {
     "id": 31450008,
@@ -1633,7 +1634,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 14:00:00"
+    "maj": "2026-12-17 14:00:00"
   },
   {
     "id": 31450009,
@@ -1672,7 +1673,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 14:00:00"
+    "maj": "2026-12-17 14:00:00"
   },
   {
     "id": 85260007,
@@ -1713,7 +1714,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 14:00:00"
+    "maj": "2026-12-17 14:00:00"
   },
   {
     "id": 28160008,
@@ -1789,7 +1790,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-15 07:45:00"
+    "maj": "2026-12-17 13:58:55"
   },
   {
     "id": 39140006,
@@ -2160,7 +2161,7 @@
     "pk_text": null,
     "prix": {
       "gazole": 2.1,
-      "e85": 0.99,
+      "e85": 1.02,
       "gplc": 1.06,
       "e10": 2.04,
       "sp98": 2.14
@@ -2182,7 +2183,7 @@
       "Espace bébé"
     ],
     "pays": "FR",
-    "maj": "2026-12-15 22:00:00"
+    "maj": "2026-12-17 18:33:29"
   },
   {
     "id": 91250011,
@@ -2281,6 +2282,7 @@
     },
     "ruptures": [
       "E85",
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -2296,7 +2298,7 @@
       "Lavage automatique"
     ],
     "pays": "FR",
-    "maj": "2026-12-17 10:42:50"
+    "maj": "2026-12-17 00:01:00"
   },
   {
     "id": 33700022,
@@ -2319,6 +2321,7 @@
       "sp98": 1.884
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -2333,7 +2336,7 @@
       "Lavage automatique"
     ],
     "pays": "FR",
-    "maj": "2026-12-17 08:24:38"
+    "maj": "2026-12-17 00:01:00"
   },
   {
     "id": 91570003,
@@ -2692,7 +2695,7 @@
     "lon": 3.046,
     "pk_text": "190",
     "prix": {
-      "gazole": 2.02,
+      "gazole": 2.01,
       "e85": 0.886,
       "gplc": 1.015,
       "e10": 1.911,
@@ -2715,7 +2718,7 @@
       "Automate CB 24/24"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 18:21:00"
+    "maj": "2026-12-17 11:34:00"
   },
   {
     "id": 60490007,
@@ -3067,7 +3070,7 @@
     "lon": 2.837,
     "pk_text": "122",
     "prix": {
-      "gazole": 2.321,
+      "gazole": 2.285,
       "gplc": 1.121,
       "e10": 2.049,
       "sp98": 2.149
@@ -3077,7 +3080,7 @@
     ],
     "services": null,
     "pays": "FR",
-    "maj": "2026-12-15 12:26:00"
+    "maj": "2026-12-17 12:41:00"
   },
   {
     "id": 17800001,
@@ -3260,7 +3263,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 14:00:00"
+    "maj": "2026-12-17 14:00:00"
   },
   {
     "id": 79800011,
@@ -3521,6 +3524,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -3599,7 +3603,9 @@
       "e10": 1.926,
       "sp98": 1.99
     },
-    "ruptures": [],
+    "ruptures": [
+      "GPLc"
+    ],
     "services": [
       "Toilettes publiques",
       "Douches",
@@ -3612,7 +3618,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-17 09:14:23"
+    "maj": "2026-12-17 00:01:00"
   },
   {
     "id": 91640004,
@@ -3704,6 +3710,7 @@
     },
     "ruptures": [
       "E85",
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -3921,6 +3928,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -4239,6 +4247,7 @@
       "gplc": 1.164
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -4281,6 +4290,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -4819,7 +4829,7 @@
       "Automate CB 24/24"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 14:00:00"
+    "maj": "2026-12-17 14:00:00"
   },
   {
     "id": 14730001,
@@ -4950,7 +4960,7 @@
     "lon": 1.632,
     "pk_text": "55",
     "prix": {
-      "gazole": 2.009,
+      "gazole": 1.987,
       "e85": 1.059,
       "e10": 1.921,
       "sp98": 2.042
@@ -4972,7 +4982,7 @@
       "Automate CB 24/24"
     ],
     "pays": "FR",
-    "maj": "2026-12-15 10:27:00"
+    "maj": "2026-12-17 11:36:00"
   },
   {
     "id": 78710004,
@@ -5091,7 +5101,7 @@
       "Automate CB 24/24"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 14:00:00"
+    "maj": "2026-12-17 14:00:00"
   },
   {
     "id": 27210009,
@@ -5625,7 +5635,7 @@
       "Wifi"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 14:00:00"
+    "maj": "2026-12-17 14:00:00"
   },
   {
     "id": 59174002,
@@ -5732,7 +5742,7 @@
       "Automate CB 24/24"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 14:00:00"
+    "maj": "2026-12-17 14:00:00"
   },
   {
     "id": 82270002,
@@ -6053,6 +6063,7 @@
       "sp98": 1.904
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -6273,7 +6284,7 @@
     "pk_text": null,
     "prix": {
       "gazole": 2.354,
-      "gplc": 1.055,
+      "gplc": 1.099,
       "e10": 2.033,
       "sp98": 2.133
     },
@@ -6295,7 +6306,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 17:11:00"
+    "maj": "2026-12-17 17:11:00"
   },
   {
     "id": 10150003,
@@ -6522,7 +6533,7 @@
     "lon": 2.3802908317047,
     "pk_text": 55,
     "prix": {
-      "gazole": 2.115,
+      "gazole": 2.087,
       "e10": 2.021,
       "sp98": 2.122
     },
@@ -6546,7 +6557,7 @@
       "Automate CB 24/24"
     ],
     "pays": "FR",
-    "maj": "2026-12-15 10:30:00"
+    "maj": "2026-12-17 11:38:00"
   },
   {
     "id": 72500006,
@@ -6564,11 +6575,11 @@
     "prix": {
       "gazole": 2.102,
       "e10": 2.045,
-      "sp98": 2.136
+      "sp98": 2.136,
+      "gplc": 1.06
     },
     "ruptures": [
       "E85",
-      "GPLc",
       "SP95"
     ],
     "services": [
@@ -6590,7 +6601,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 06:08:00"
+    "maj": "2026-12-17 14:58:28"
   },
   {
     "id": 76680004,
@@ -6652,8 +6663,8 @@
       "e10": 1.99
     },
     "ruptures": [
-      "SP95",
-      "SP98"
+      "GPLc",
+      "SP95"
     ],
     "services": [
       "Toilettes publiques",
@@ -6670,7 +6681,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-17 07:56:45"
+    "maj": "2026-12-17 17:48:15"
   },
   {
     "id": 76680005,
@@ -7296,7 +7307,7 @@
       "Automate CB 24/24"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 15:38:26"
+    "maj": "2026-12-17 11:33:28"
   },
   {
     "id": 21220006,
@@ -7781,6 +7792,7 @@
       "gplc": 1.152
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -7801,7 +7813,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-17 08:11:07"
+    "maj": "2026-12-17 00:01:00"
   },
   {
     "id": 68520006,
@@ -8760,6 +8772,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": null,
@@ -8912,7 +8925,7 @@
       "Automate CB 24/24"
     ],
     "pays": "FR",
-    "maj": "2026-11-27 06:00:00"
+    "maj": "2026-12-17 12:23:00"
   },
   {
     "id": 1250005,
@@ -8934,7 +8947,9 @@
       "e10": 1.99,
       "sp98": 1.99
     },
-    "ruptures": [],
+    "ruptures": [
+      "GPLc"
+    ],
     "services": null,
     "pays": "FR",
     "maj": "2026-12-17 00:01:00"
@@ -9086,7 +9101,9 @@
       "e10": 1.99,
       "sp98": 1.99
     },
-    "ruptures": [],
+    "ruptures": [
+      "GPLc"
+    ],
     "services": [
       "Toilettes publiques",
       "Douches",
@@ -9228,6 +9245,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": null,
@@ -9432,7 +9450,7 @@
       "Wifi"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 14:00:00"
+    "maj": "2026-12-17 14:00:00"
   },
   {
     "id": 38080006,
@@ -9455,6 +9473,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -9644,10 +9663,10 @@
     "lon": 5.634,
     "pk_text": null,
     "prix": {
-      "gazole": 2.34,
+      "gazole": 2.268,
       "gplc": 1.189,
-      "e10": 2.112,
-      "sp98": 2.212
+      "e10": 2.099,
+      "sp98": 2.199
     },
     "ruptures": [
       "E85",
@@ -9666,7 +9685,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-11 07:01:00"
+    "maj": "2026-12-17 17:11:00"
   },
   {
     "id": 38480005,
@@ -9682,14 +9701,16 @@
     "lon": 5.6305877865600005,
     "pk_text": null,
     "prix": {
-      "gazole": 2.249,
+      "gazole": 2.139,
       "e85": 0.994,
       "gplc": 1.177,
       "e10": 2.089,
       "sp98": 2.189,
       "sp95": 2.239
     },
-    "ruptures": [],
+    "ruptures": [
+      "SP95"
+    ],
     "services": [
       "Toilettes publiques",
       "Douches",
@@ -9705,7 +9726,7 @@
       "Automate CB 24/24"
     ],
     "pays": "FR",
-    "maj": "2026-11-27 07:06:05"
+    "maj": "2026-12-17 15:20:40"
   },
   {
     "id": 69360013,
@@ -9909,6 +9930,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -9926,7 +9948,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-17 08:05:15"
+    "maj": "2026-12-17 00:01:00"
   },
   {
     "id": 38340018,
@@ -10414,6 +10436,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -10716,6 +10739,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -10819,7 +10843,7 @@
     "lon": 6.011,
     "pk_text": null,
     "prix": {
-      "gazole": 2.284,
+      "gazole": 2.228,
       "gplc": 1.059,
       "e10": 1.987,
       "sp98": 2.087
@@ -10842,7 +10866,7 @@
       "Vente de gaz domestique (Butane, Propane)"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 10:55:57"
+    "maj": "2026-12-17 12:41:00"
   },
   {
     "id": 77550005,
@@ -10922,10 +10946,10 @@
     "lon": 4.7675357889549,
     "pk_text": "408",
     "prix": {
-      "gazole": 1.985,
+      "gazole": 1.964,
       "e85": 1.284,
-      "e10": 1.984,
-      "sp98": 2.124
+      "e10": 1.98,
+      "sp98": 2.089
     },
     "ruptures": [
       "GPLc",
@@ -10950,7 +10974,7 @@
       "Automate CB 24/24"
     ],
     "pays": "FR",
-    "maj": "2026-12-15 08:55:48"
+    "maj": "2026-12-17 12:04:10"
   },
   {
     "id": 77116001,
@@ -11214,7 +11238,7 @@
     "lon": 3.673,
     "pk_text": "145",
     "prix": {
-      "gazole": 2.07,
+      "gazole": 2.047,
       "e85": 0.966,
       "gplc": 1.127,
       "e10": 1.991,
@@ -11238,7 +11262,7 @@
       "Automate CB 24/24"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 18:30:00"
+    "maj": "2026-12-17 11:42:00"
   },
   {
     "id": 21190007,
@@ -11261,6 +11285,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -11364,7 +11389,9 @@
       "e10": 1.99,
       "sp98": 1.99
     },
-    "ruptures": [],
+    "ruptures": [
+      "GPLc"
+    ],
     "services": null,
     "pays": "FR",
     "maj": "2026-12-17 00:01:00"
@@ -11616,11 +11643,12 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": null,
     "pays": "FR",
-    "maj": "2026-12-17 08:10:47"
+    "maj": "2026-12-17 00:01:00"
   },
   {
     "id": 21320007,
@@ -11805,7 +11833,7 @@
       "Espace bébé"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 10:02:00"
+    "maj": "2026-12-17 15:36:00"
   },
   {
     "id": 71240008,
@@ -11890,7 +11918,7 @@
       "Wifi"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 14:00:00"
+    "maj": "2026-12-17 14:00:00"
   },
   {
     "id": 11290002,
@@ -11930,7 +11958,7 @@
       "Wifi"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 14:00:00"
+    "maj": "2026-12-17 14:00:00"
   },
   {
     "id": 31290012,
@@ -12110,6 +12138,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": null,
@@ -12493,7 +12522,7 @@
     "pk_text": null,
     "prix": {
       "gazole": 2.463,
-      "gplc": 1.114,
+      "gplc": 1.094,
       "e10": 2.177,
       "sp98": 2.277
     },
@@ -12503,7 +12532,7 @@
     ],
     "services": null,
     "pays": "FR",
-    "maj": "2026-12-10 06:41:00"
+    "maj": "2026-12-17 12:41:00"
   },
   {
     "id": 40530001,
@@ -12752,8 +12781,8 @@
     "prix": {
       "gazole": 2.197,
       "gplc": 1.062,
-      "e10": 1.981,
-      "sp98": 2.081
+      "e10": 1.962,
+      "sp98": 2.062
     },
     "ruptures": [
       "SP95"
@@ -12769,7 +12798,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 11:41:00"
+    "maj": "2026-12-17 12:41:00"
   },
   {
     "id": 33520002,
@@ -12869,11 +12898,12 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": null,
     "pays": "FR",
-    "maj": "2026-12-17 08:44:01"
+    "maj": "2026-12-17 00:01:00"
   },
   {
     "id": 31410003,
@@ -13170,7 +13200,7 @@
       "Automate CB 24/24"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 14:00:00"
+    "maj": "2026-12-17 14:00:00"
   },
   {
     "id": 26800007,
@@ -13235,6 +13265,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -13275,7 +13306,9 @@
       "e10": 1.99,
       "sp98": 1.99
     },
-    "ruptures": [],
+    "ruptures": [
+      "GPLc"
+    ],
     "services": [
       "Toilettes publiques",
       "Douches",
@@ -13693,7 +13726,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 13:34:21"
+    "maj": "2026-12-17 15:23:14"
   },
   {
     "id": 69340003,
@@ -14290,7 +14323,7 @@
       "Automate CB 24/24"
     ],
     "pays": "FR",
-    "maj": "2026-12-15 06:00:00"
+    "maj": "2026-12-17 11:36:41"
   },
   {
     "id": 43360004,
@@ -14346,7 +14379,9 @@
       "sp98": 1.99,
       "gplc": 1.185
     },
-    "ruptures": [],
+    "ruptures": [
+      "GPLc"
+    ],
     "services": null,
     "pays": "FR",
     "maj": "2026-12-17 00:01:00"
@@ -15033,6 +15068,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -15302,6 +15338,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -15654,7 +15691,7 @@
       "Wifi"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 14:00:00"
+    "maj": "2026-12-17 14:00:00"
   },
   {
     "id": 63190011,
@@ -16023,11 +16060,12 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": null,
     "pays": "FR",
-    "maj": "2026-12-17 08:40:20"
+    "maj": "2026-12-17 00:01:00"
   },
   {
     "id": 30320006,
@@ -16256,7 +16294,7 @@
       "Wifi"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 14:00:00"
+    "maj": "2026-12-17 14:00:00"
   },
   {
     "id": 34690010,
@@ -59311,7 +59349,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 14:00:00",
+    "maj": "2026-12-17 14:00:00",
     "is_exit_station": true,
     "exit_number": "24",
     "exit_name": "Capendu"
@@ -59364,9 +59402,9 @@
     "pk_text": null,
     "prix": {
       "gazole": 1.916,
-      "e85": 0.806,
+      "e85": 0.799,
       "e10": 1.859,
-      "sp98": 1.961
+      "sp98": 1.959
     },
     "ruptures": [
       "GPLc",
@@ -59374,7 +59412,7 @@
     ],
     "services": [],
     "pays": "FR",
-    "maj": "2026-12-16 13:12:36",
+    "maj": "2026-12-17 12:05:36",
     "is_exit_station": true,
     "exit_number": "28",
     "exit_name": "Futuroscope"
@@ -60000,8 +60038,8 @@
     "lon": 2.375,
     "pk_text": null,
     "prix": {
-      "gazole": 2.129,
-      "e85": 0.899,
+      "gazole": 2.099,
+      "e85": 0.849,
       "gplc": 1.109,
       "e10": 1.989,
       "sp98": 2.159
@@ -60020,7 +60058,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-11 17:21:34",
+    "maj": "2026-12-17 13:34:23",
     "is_exit_station": true,
     "exit_number": "25",
     "exit_name": "Thiais"
@@ -60358,9 +60396,9 @@
     "lon": 5.247,
     "pk_text": null,
     "prix": {
-      "gazole": 2.079,
-      "e10": 1.969,
-      "sp98": 2.119
+      "gazole": 2.049,
+      "e10": 1.999,
+      "sp98": 2.149
     },
     "ruptures": [
       "GPLc"
@@ -60372,7 +60410,7 @@
       "Automate CB 24/24"
     ],
     "pays": "FR",
-    "maj": "2026-12-05 15:04:49",
+    "maj": "2026-12-17 12:07:14",
     "is_exit_station": true,
     "exit_number": "11",
     "exit_name": "Vitrolles"
@@ -60934,9 +60972,9 @@
     "lon": 3.51736,
     "pk_text": null,
     "prix": {
-      "gazole": 1.929,
-      "e10": 1.845,
-      "sp98": 1.939
+      "gazole": 1.912,
+      "e10": 1.827,
+      "sp98": 1.964
     },
     "ruptures": [
       "E85",
@@ -60960,7 +60998,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-17 09:20:49",
+    "maj": "2026-12-17 12:01:06",
     "is_exit_station": true,
     "exit_number": "21",
     "exit_name": "Valenciennes"
@@ -61343,7 +61381,7 @@
     "lon": 6.069,
     "pk_text": null,
     "prix": {
-      "gazole": 1.919,
+      "gazole": 1.899,
       "e85": 0.799,
       "e10": 1.899,
       "sp98": 1.999
@@ -61362,7 +61400,7 @@
       "Automate CB 24/24"
     ],
     "pays": "FR",
-    "maj": "2026-12-14 09:26:36",
+    "maj": "2026-12-17 17:12:50",
     "is_exit_station": true,
     "exit_number": "7",
     "exit_name": "La Farlède"
@@ -62558,7 +62596,8 @@
     },
     "ruptures": [
       "GPLc",
-      "SP95"
+      "SP95",
+      "SP98"
     ],
     "services": [],
     "pays": "FR",
@@ -63054,7 +63093,7 @@
     "lon": 1.41,
     "pk_text": null,
     "prix": {
-      "gazole": 2.067,
+      "gazole": 1.969,
       "sp95": 1.99,
       "sp98": 1.99
     },
@@ -63074,7 +63113,7 @@
       "Automate CB 24/24"
     ],
     "pays": "FR",
-    "maj": "2026-12-09 13:47:08",
+    "maj": "2026-12-17 14:32:56",
     "is_exit_station": true,
     "exit_number": "29",
     "exit_name": "Toulouse Purpan"
@@ -63100,7 +63139,6 @@
     },
     "ruptures": [
       "E85",
-      "GPLc",
       "SP95"
     ],
     "services": [
@@ -63115,7 +63153,7 @@
       "Wifi"
     ],
     "pays": "FR",
-    "maj": "2026-12-17 00:01:00",
+    "maj": "2026-12-17 11:59:37",
     "is_exit_station": true,
     "exit_number": "9",
     "exit_name": "Mérignac-Aéroport"
@@ -63933,11 +63971,11 @@
     "lon": 7.737,
     "pk_text": null,
     "prix": {
-      "gazole": 1.972,
+      "gazole": 1.952,
       "e85": 0.91,
       "gplc": 0.995,
-      "e10": 1.885,
-      "sp98": 1.995
+      "e10": 1.877,
+      "sp98": 1.989
     },
     "ruptures": [
       "SP95"
@@ -63951,7 +63989,7 @@
       "Automate CB 24/24"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 11:41:04",
+    "maj": "2026-12-17 16:00:47",
     "is_exit_station": true,
     "exit_number": "5",
     "exit_name": "Illkirch-Nord"
@@ -64004,10 +64042,10 @@
     "lon": 6.1753,
     "pk_text": null,
     "prix": {
-      "gazole": 2.026,
-      "sp95": 1.976,
+      "gazole": 1.947,
+      "sp95": 1.905,
       "e85": 0.839,
-      "sp98": 2.012
+      "sp98": 1.967
     },
     "ruptures": [
       "E10",
@@ -64019,7 +64057,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-04 07:15:02",
+    "maj": "2026-12-17 14:04:59",
     "is_exit_station": true,
     "exit_number": "6",
     "exit_name": "Ludres"
@@ -64623,7 +64661,7 @@
     "pk_text": null,
     "prix": {
       "gazole": 1.973,
-      "e10": 1.849,
+      "e10": 1.829,
       "sp98": 1.912
     },
     "ruptures": [
@@ -64640,7 +64678,7 @@
       "Automate CB 24/24"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 12:21:10",
+    "maj": "2026-12-17 12:30:04",
     "is_exit_station": true,
     "exit_number": "17",
     "exit_name": "Oignies"
@@ -64659,10 +64697,10 @@
     "lon": 6.089,
     "pk_text": null,
     "prix": {
-      "gazole": 1.919,
-      "gplc": 0.989,
-      "e10": 1.911,
-      "sp98": 2.025
+      "gazole": 1.917,
+      "gplc": 0.999,
+      "e10": 1.905,
+      "sp98": 2.007
     },
     "ruptures": [
       "E85",
@@ -64674,7 +64712,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 12:30:07",
+    "maj": "2026-12-17 13:56:55",
     "is_exit_station": true,
     "exit_number": "15",
     "exit_name": "Annecy-Sud / Seynod"
@@ -64727,9 +64765,9 @@
     "lon": 5.2251,
     "pk_text": null,
     "prix": {
-      "gazole": 1.829,
+      "gazole": 1.819,
       "sp95": 1.969,
-      "e85": 0.829,
+      "e85": 0.819,
       "gplc": 0.999,
       "e10": 1.879,
       "sp98": 1.979
@@ -64744,7 +64782,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-17 06:49:35",
+    "maj": "2026-12-17 12:19:29",
     "is_exit_station": true,
     "exit_number": "7",
     "exit_name": "L'Isle-d'Abeau"
@@ -64763,11 +64801,11 @@
     "lon": 3.474,
     "pk_text": null,
     "prix": {
-      "gazole": 1.915,
-      "e85": 0.832,
+      "gazole": 1.912,
+      "e85": 0.831,
       "gplc": 1.105,
-      "e10": 1.869,
-      "sp98": 1.959
+      "e10": 1.827,
+      "sp98": 1.919
     },
     "ruptures": [
       "SP95"
@@ -64781,7 +64819,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-16 14:15:08",
+    "maj": "2026-12-17 12:25:25",
     "is_exit_station": true,
     "exit_number": "21",
     "exit_name": "Valenciennes-Nord"
@@ -64833,7 +64871,7 @@
     "lon": 4.8,
     "pk_text": null,
     "prix": {
-      "gazole": 1.794,
+      "gazole": 1.785,
       "sp95": 1.929,
       "e85": 0.839,
       "e10": 1.837
@@ -64850,7 +64888,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-17 08:36:00",
+    "maj": "2026-12-17 12:09:00",
     "is_exit_station": true,
     "exit_number": "16",
     "exit_name": "Loriol / Saulce"
@@ -65009,8 +65047,8 @@
     "lon": 2.84252,
     "pk_text": null,
     "prix": {
-      "gazole": 1.999,
-      "e10": 1.949
+      "gazole": 1.899,
+      "e10": 1.899
     },
     "ruptures": [
       "E85",
@@ -65020,7 +65058,7 @@
     ],
     "services": [],
     "pays": "FR",
-    "maj": "2026-12-16 13:00:34",
+    "maj": "2026-12-17 11:53:04",
     "is_exit_station": true,
     "exit_number": "42",
     "exit_name": "Perpignan-Sud"
@@ -65571,6 +65609,7 @@
       "sp98": 1.897
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -65837,7 +65876,7 @@
     "lon": -0.654,
     "pk_text": null,
     "prix": {
-      "gazole": 1.834,
+      "gazole": 1.812,
       "e85": 0.839,
       "e10": 1.8,
       "sp98": 1.929
@@ -65855,7 +65894,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-17 09:23:52",
+    "maj": "2026-12-17 12:47:41",
     "is_exit_station": true,
     "exit_number": "9",
     "exit_name": "Mérignac-Aéroport"
