@@ -7071,3 +7071,47 @@ header {
   border: 1px solid rgba(245, 158, 11, 0.48);
   white-space: nowrap;
 }
+
+
+/* Drive Simulation Button inside Next Alert Countdown HUD (v9.9.47) */
+.next-alert-hud-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 100%;
+}
+
+.next-alert-hud-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.btn-sim-drive {
+  pointer-events: auto;
+  flex-shrink: 0;
+  background: rgba(2, 132, 199, 0.78);
+  color: #ffffff;
+  border: 1px solid rgba(125, 211, 252, 0.75);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn-sim-drive:active {
+  transform: scale(0.95);
+}
+
+.btn-sim-drive.sim-running {
+  background: rgba(220, 38, 38, 0.85);
+  border-color: rgba(252, 165, 165, 0.85);
+}

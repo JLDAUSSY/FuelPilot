@@ -5422,6 +5422,7 @@ function addWaypointInput() {
 async function calculateItinerary(options = {}) {
   const isAutoRecalc = !!(options && options.isAutoRecalc);
   if (!isAutoRecalc) {
+    if (typeof stopDriveSimulation === 'function' && isDriveSimActive) stopDriveSimulation(true);
     isWaitingGpsForStart = false;
     hasSeenListTabAfterRoute = false;
     selectedAlertStationIds.clear();
@@ -7818,6 +7819,174 @@ window.formatPinBrandLabel = formatPinBrandLabel;
 window.checkStationProximityAlerts = checkStationProximityAlerts;
 window.updateNextAlertCountdownHud = updateNextAlertCountdownHud;
 
+// ============================================================================
+// MODE SIMULATION DE DÉPLACEMENT (DÉMO ALERTES 2 KM & 400 M) - v9.9.47
+// ============================================================================
+let isDriveSimActive = false;
+let driveSimTimer = null;
+let driveSimHoldTicks = 0;
+
+function getLatLngAtRouteKm(route, targetKm) {
+  if (!route || !route.geometry || !Array.isArray(route.geometry.coordinates) || route.geometry.coordinates.length < 2) return null;
+  ensureRouteDistances(route);
+  const coords = route.geometry.coordinates;
+  const cum = route._cumDistances;
+  const seg = route._segDistances;
+  const totalKm = route._totalKm || (cum ? cum[cum.length - 1] : 0);
+  const km = Math.max(0, Math.min(totalKm, targetKm));
+  for (let i = 0; i < coords.length - 1; i++) {
+    if (km <= cum[i + 1] || i === coords.length - 2) {
+      const sLen = seg[i] || 0.0001;
+      const tFrac = Math.max(0, Math.min(1, (km - cum[i]) / sLen));
+      const lon = coords[i][0] + tFrac * (coords[i + 1][0] - coords[i][0]);
+      const lat = coords[i][1] + tFrac * (coords[i + 1][1] - coords[i][1]);
+      return { lat, lon };
+    }
+  }
+  const last = coords[coords.length - 1];
+  return { lat: last[1], lon: last[0] };
+}
+
+function updateDriveSimButtonUI() {
+  const btn = document.getElementById('btn-sim-drive');
+  if (!btn) return;
+  if (isDriveSimActive) {
+    btn.classList.add('sim-running');
+    btn.textContent = '⏹ Stop';
+  } else {
+    btn.classList.remove('sim-running');
+    btn.textContent = '▶ Simuler';
+  }
+}
+
+function toggleDriveSimulation() {
+  if (isDriveSimActive) {
+    stopDriveSimulation(false);
+  } else {
+    startDriveSimulation();
+  }
+}
+
+function startDriveSimulation() {
+  if (!activeRouteData || !currentRouteStations || !selectedAlertStationIds || selectedAlertStationIds.size === 0) {
+    showToast('🔔 Cochez d\'abord au moins une station (M\'avertir 2 km avant) pour simuler.', { isWarning: true, duration: 3500 });
+    return;
+  }
+
+  const armedList = currentRouteStations
+    .filter(s => selectedAlertStationIds.has(String(s.id)) && typeof s.distOnRoute === 'number')
+    .sort((a, b) => a.distOnRoute - b.distOnRoute);
+
+  if (armedList.length === 0) return;
+
+  // Réinitialiser les alertes déclenchées pour que la simulation rejoue 2 km et 400 m proprement
+  armedList.forEach(s => {
+    const sid = String(s.id);
+    triggeredAlertStationIds.delete(sid);
+    triggeredAlert400mStationIds.delete(sid);
+  });
+  window._lastVoiceSpeechTimestamp = 0;
+
+  isDriveSimActive = true;
+  isGpsNavActive = true;
+  isGpsAutoFollow = true;
+  driveSimHoldTicks = 0;
+  updateDriveSimButtonUI();
+  updateNavButtonUI();
+
+  // Basculer sur la vue Carte pour visualiser le véhicule et les alertes
+  if (typeof setMobileView === 'function') {
+    setMobileView('map');
+  }
+
+  // Positionner la voiture à 2,8 km avant la 1ère station cochée (pour une démo dynamique sans attente)
+  const firstSt = armedList[0];
+  userProgressionKmOnRoute = Math.max(0.05, firstSt.distOnRoute - 2.8);
+  const startPos = getLatLngAtRouteKm(activeRouteData, userProgressionKmOnRoute);
+  if (startPos && map) {
+    updateUserGpsMarker(startPos.lat, startPos.lon, 10, false);
+    safeMapPanTo(startPos.lat, startPos.lon, 13);
+  }
+  updateActiveRoutePolylines();
+  updateNextAlertCountdownHud();
+  showToast('🚗 Simulation en cours : approche de votre station cochée...', { isInfo: true, duration: 3000 });
+
+  // Avance fluide : +0,05 km / 250 ms (= 0,20 km/s) -> ~3 s avant 2 km, ~8,5 s entre 2 km et 400 m (zéro superposition vocale)
+  if (driveSimTimer) clearInterval(driveSimTimer);
+  driveSimTimer = setInterval(() => {
+    if (!isDriveSimActive || !activeRouteData) {
+      stopDriveSimulation(true);
+      return;
+    }
+
+    if (driveSimHoldTicks > 0) {
+      driveSimHoldTicks--;
+      return;
+    }
+
+    // Trouver la prochaine station cochée devant la voiture
+    const upcoming = currentRouteStations
+      .filter(s => selectedAlertStationIds.has(String(s.id)) && typeof s.distOnRoute === 'number' && s.distOnRoute >= userProgressionKmOnRoute - 0.05)
+      .sort((a, b) => a.distOnRoute - b.distOnRoute);
+
+    if (upcoming.length === 0) {
+      // Toutes les stations cochées sont passées : laisser finir la dernière annonce 400 m puis arrêter
+      stopDriveSimulation(false, true);
+      return;
+    }
+
+    const nextSt = upcoming[0];
+    const remKm = nextSt.distOnRoute - userProgressionKmOnRoute;
+
+    // Si la station suivante est loin (> 3,4 km), sauter à 2,8 km avant elle après une courte pause
+    if (remKm > 3.4) {
+      userProgressionKmOnRoute = Math.max(userProgressionKmOnRoute, nextSt.distOnRoute - 2.8);
+      driveSimHoldTicks = 6; // pause 1,5 s avant de reprendre l'approche
+    } else {
+      userProgressionKmOnRoute += 0.05;
+    }
+
+    const pos = getLatLngAtRouteKm(activeRouteData, userProgressionKmOnRoute);
+    if (pos) {
+      updateUserGpsMarker(pos.lat, pos.lon, 10, false);
+      if (map && isGpsAutoFollow) {
+        try { map.panTo([pos.lat, pos.lon], { animate: true, duration: 0.22 }); } catch (e) {}
+      }
+      updateActiveRoutePolylines();
+      checkStationProximityAlerts(pos.lat, pos.lon);
+    }
+  }, 250);
+}
+
+function stopDriveSimulation(silent = false, finished = false) {
+  if (driveSimTimer) {
+    clearInterval(driveSimTimer);
+    driveSimTimer = null;
+  }
+  const wasActive = isDriveSimActive;
+  isDriveSimActive = false;
+  driveSimHoldTicks = 0;
+  if (wasActive) {
+    isGpsNavActive = false;
+    isGpsAutoFollow = false;
+    userProgressionKmOnRoute = 0;
+    lastRenderedProgressionKm = -1;
+    updateNavButtonUI();
+    updateLocateButtonNavState();
+    updateActiveRoutePolylines();
+    updateNextAlertCountdownHud();
+    if (activeRouteData) fitMapToRouteAndStations();
+    if (!silent) {
+      showToast(finished ? '✅ Simulation terminée !' : '⏹ Simulation arrêtée.', { isSuccess: finished, isInfo: !finished, duration: 2800 });
+    }
+  }
+  updateDriveSimButtonUI();
+}
+
+window.toggleDriveSimulation = toggleDriveSimulation;
+window.startDriveSimulation = startDriveSimulation;
+window.stopDriveSimulation = stopDriveSimulation;
+
 // Helper : affiche le nom du carburant barré d'une croix rouge en travers lorsqu'il est indisponible
 function renderCrossedFuelHtml(fuelName, compact = false) {
   const safeName = fuelName || 'Carburant';
@@ -8868,7 +9037,7 @@ function startGpsWatch(useHighAccuracy = true) {
   isTrackingGps = true;
 
   const onPositionSuccess = (pos) => {
-    if (!pos || !pos.coords) return;
+    if (!pos || !pos.coords || isDriveSimActive) return;
     const now = Date.now();
     const lat = pos.coords.latitude;
     const lon = pos.coords.longitude;
@@ -9472,7 +9641,7 @@ function stopGpsNavigation() {
 }
 
 function onGpsLocationUpdate(coords) {
-  if (!coords) return;
+  if (!coords || isDriveSimActive) return;
   const latitude = coords.latitude ?? coords.lat;
   const longitude = coords.longitude ?? coords.lon;
   if (typeof latitude !== 'number' || typeof longitude !== 'number' || isNaN(latitude) || isNaN(longitude)) return;

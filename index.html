@@ -34,7 +34,7 @@
   <!-- Cache Purge & Service Worker Cleanup on Version Change -->
   <script>
     (function() {
-      var LATEST_BUILD = '9.9.46';
+      var LATEST_BUILD = '9.9.47';
       var currentBuild = localStorage.getItem('fuelcopilot_build');
       if (currentBuild !== LATEST_BUILD) {
         localStorage.setItem('fuelcopilot_build', LATEST_BUILD);
@@ -75,7 +75,7 @@
 
 
 
-  <link rel="stylesheet" href="style.css?v=9.9.46">
+  <link rel="stylesheet" href="style.css?v=9.9.47">
 
 </head>
 
@@ -96,7 +96,7 @@
     <div class="header-status">
       <div class="header-status-top">
         <button type="button" class="btn-fuel-info" id="btn-fuel-info" title="Correspondance des carburants par pays" aria-label="Correspondance des carburants par pays">i</button>
-        <div class="badge-jld" title="JLDApps 2026 • Version 9.9.46"><span class="jld-prefix">JLDApps </span><span class="badge-app-version" id="app-version-badge">v9.9.46</span></div>
+        <div class="badge-jld" title="JLDApps 2026 • Version 9.9.47"><span class="jld-prefix">JLDApps </span><span class="badge-app-version" id="app-version-badge">v9.9.47</span></div>
         <div class="badge-live" title="Données officielles en direct 24/7" aria-label="Prix en direct">
           <div class="gem-3d-button">
             <span class="gem-glare"></span>
@@ -629,9 +629,19 @@
 
   <div class="next-alert-hud" id="next-alert-hud" style="display: none;" role="status" aria-live="polite">
 
-    <div class="next-alert-hud-dist" id="next-alert-hud-dist">-- km</div>
+    <div class="next-alert-hud-row">
 
-    <div class="next-alert-hud-name" id="next-alert-hud-name">🔔 Station</div>
+      <div class="next-alert-hud-main">
+
+        <div class="next-alert-hud-dist" id="next-alert-hud-dist">-- km</div>
+
+        <div class="next-alert-hud-name" id="next-alert-hud-name">🔔 Station</div>
+
+      </div>
+
+      <button type="button" class="btn-sim-drive" id="btn-sim-drive" onclick="window.toggleDriveSimulation()" title="Simuler le trajet pour tester les alertes 2 km et 400 m">▶ Simuler</button>
+
+    </div>
 
   </div>
 
@@ -707,7 +717,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
-  <script src="app.js?v=9.9.46"></script>
+  <script src="app.js?v=9.9.47"></script>
 
 </body>
 
