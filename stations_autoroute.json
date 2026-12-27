@@ -1103,7 +1103,9 @@
       "sp98": 2.056
     },
     "ruptures": [
-      "SP95"
+      "E10",
+      "SP95",
+      "SP98"
     ],
     "services": [
       "Toilettes publiques",
@@ -2931,6 +2933,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "E10",
       "GPLc",
       "SP95"
     ],
@@ -3710,7 +3713,9 @@
     },
     "ruptures": [
       "E85",
-      "SP95"
+      "GPLc",
+      "SP95",
+      "SP98"
     ],
     "services": [
       "Toilettes publiques",
@@ -4247,7 +4252,8 @@
     },
     "ruptures": [
       "GPLc",
-      "SP95"
+      "SP95",
+      "SP98"
     ],
     "services": [
       "Toilettes publiques",
@@ -4289,7 +4295,10 @@
       "sp98": 1.99
     },
     "ruptures": [
-      "SP95"
+      "E10",
+      "GPLc",
+      "SP95",
+      "SP98"
     ],
     "services": [
       "Toilettes publiques",
@@ -4496,7 +4505,8 @@
     },
     "ruptures": [
       "GPLc",
-      "SP95"
+      "SP95",
+      "SP98"
     ],
     "services": null,
     "pays": "FR",
@@ -5765,7 +5775,8 @@
       "sp98": 1.99
     },
     "ruptures": [
-      "SP95"
+      "SP95",
+      "SP98"
     ],
     "services": null,
     "pays": "FR",
@@ -6063,6 +6074,7 @@
       "sp98": 1.918
     },
     "ruptures": [
+      "E10",
       "GPLc",
       "SP95"
     ],
@@ -6663,6 +6675,7 @@
       "e10": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -6680,7 +6693,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-27 08:08:40"
+    "maj": "2026-12-27 00:01:00"
   },
   {
     "id": 76680005,
@@ -7307,7 +7320,7 @@
       "Automate CB 24/24"
     ],
     "pays": "FR",
-    "maj": "2026-12-26 11:13:13"
+    "maj": "2026-12-27 13:04:24"
   },
   {
     "id": 21220006,
@@ -8947,10 +8960,12 @@
       "e10": 1.99,
       "sp98": 1.99
     },
-    "ruptures": [],
+    "ruptures": [
+      "GPLc"
+    ],
     "services": null,
     "pays": "FR",
-    "maj": "2026-12-27 08:49:30"
+    "maj": "2026-12-27 00:01:00"
   },
   {
     "id": 1250007,
@@ -9007,6 +9022,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95",
       "SP98"
     ],
@@ -9243,7 +9259,9 @@
       "sp98": 1.99
     },
     "ruptures": [
-      "SP95"
+      "GPLc",
+      "SP95",
+      "SP98"
     ],
     "services": null,
     "pays": "FR",
@@ -9471,7 +9489,8 @@
     },
     "ruptures": [
       "Gazole",
-      "SP95"
+      "SP95",
+      "SP98"
     ],
     "services": [
       "Carburant additivé",
@@ -9899,8 +9918,10 @@
       "e10": 1.99
     },
     "ruptures": [
+      "E10",
       "GPLc",
-      "SP95"
+      "SP95",
+      "SP98"
     ],
     "services": null,
     "pays": "FR",
@@ -9927,6 +9948,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -9944,7 +9966,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-27 08:05:18"
+    "maj": "2026-12-27 00:01:00"
   },
   {
     "id": 38340018,
@@ -10225,7 +10247,11 @@
       "e10": 1.99,
       "sp98": 1.99
     },
-    "ruptures": [],
+    "ruptures": [
+      "E10",
+      "SP95",
+      "SP98"
+    ],
     "services": [
       "Toilettes publiques",
       "Douches",
@@ -10618,7 +10644,8 @@
     },
     "ruptures": [
       "GPLc",
-      "SP95"
+      "SP95",
+      "SP98"
     ],
     "services": [
       "Toilettes publiques",
@@ -10884,6 +10911,7 @@
       "e10": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": null,
@@ -11318,7 +11346,8 @@
     },
     "ruptures": [
       "GPLc",
-      "SP95"
+      "SP95",
+      "SP98"
     ],
     "services": [
       "Toilettes publiques",
@@ -11412,7 +11441,9 @@
       "sp98": 1.99
     },
     "ruptures": [
-      "SP95"
+      "GPLc",
+      "SP95",
+      "SP98"
     ],
     "services": [
       "Toilettes publiques",
@@ -11426,7 +11457,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-27 07:58:07"
+    "maj": "2026-12-27 00:01:00"
   },
   {
     "id": 71260009,
@@ -11529,7 +11560,8 @@
     },
     "ruptures": [
       "GPLc",
-      "SP95"
+      "SP95",
+      "SP98"
     ],
     "services": [
       "Douches",
@@ -11640,6 +11672,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "E10",
       "GPLc",
       "SP95",
       "SP98"
@@ -11763,7 +11796,7 @@
       "DAB (Distributeur automatique de billets)"
     ],
     "pays": "FR",
-    "maj": "2026-12-26 17:15:10"
+    "maj": "2026-12-27 16:46:43"
   },
   {
     "id": 71240009,
@@ -12137,7 +12170,9 @@
       "sp98": 1.99
     },
     "ruptures": [
-      "SP95"
+      "GPLc",
+      "SP95",
+      "SP98"
     ],
     "services": null,
     "pays": "FR",
@@ -12395,6 +12430,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": null,
@@ -13266,6 +13302,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -14072,7 +14109,9 @@
       "sp98": 1.99
     },
     "ruptures": [
-      "SP95"
+      "GPLc",
+      "SP95",
+      "SP98"
     ],
     "services": [
       "Toilettes publiques",
@@ -14083,7 +14122,7 @@
       "Piste poids lourds"
     ],
     "pays": "FR",
-    "maj": "2026-12-27 07:37:01"
+    "maj": "2026-12-27 00:01:00"
   },
   {
     "id": 18200011,
@@ -14380,6 +14419,7 @@
       "gplc": 1.165
     },
     "ruptures": [
+      "E85",
       "GPLc"
     ],
     "services": null,
@@ -14999,6 +15039,7 @@
     },
     "ruptures": [
       "E85",
+      "GPLc",
       "SP95"
     ],
     "services": [
@@ -15069,6 +15110,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "E10",
       "GPLc",
       "SP95",
       "SP98"
@@ -15340,6 +15382,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95",
       "SP98"
     ],
@@ -16064,6 +16107,7 @@
       "sp98": 1.99
     },
     "ruptures": [
+      "GPLc",
       "SP95"
     ],
     "services": null,
@@ -60821,6 +60865,7 @@
       "E10",
       "E85",
       "GPLc",
+      "Gazole",
       "SP95"
     ],
     "services": [
@@ -65410,6 +65455,7 @@
       "sp98": 1.974
     },
     "ruptures": [
+      "E10",
       "GPLc"
     ],
     "services": [
@@ -65544,7 +65590,8 @@
     "ruptures": [
       "E10",
       "GPLc",
-      "SP95"
+      "SP95",
+      "SP98"
     ],
     "services": [
       "Boutique alimentaire",
@@ -65625,6 +65672,7 @@
     },
     "ruptures": [
       "E10",
+      "GPLc",
       "SP95",
       "SP98"
     ],
