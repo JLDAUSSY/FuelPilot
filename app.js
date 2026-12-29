@@ -5480,7 +5480,7 @@ async function calculateItinerary(options = {}) {
   }
 
   if (!startPoint || !endPoint) {
-    if (!isAutoRecalc) alert(t().alertMissingPoints);
+    if (!isAutoRecalc) showAppAlert(t().alertMissingPoints);
     return;
   }
 
@@ -5545,7 +5545,7 @@ async function calculateItinerary(options = {}) {
     }
 
     if (!data || !data.routes || data.routes.length === 0) {
-      if (!isAutoRecalc) alert(t().alertNoRoute);
+      if (!isAutoRecalc) showAppAlert(t().alertNoRoute);
       return;
     }
 
@@ -5602,7 +5602,7 @@ async function calculateItinerary(options = {}) {
     }
   } catch (err) {
     console.error("Erreur calcul d'itinéraire:", err);
-    if (!isAutoRecalc) alert(t().alertServerError);
+    if (!isAutoRecalc) showAppAlert(t().alertServerError);
   } finally {
     if (!isAutoRecalc && btn) {
       btn.innerHTML = t().calcBtn;
@@ -8574,6 +8574,37 @@ function updateUserGpsMarker(latitude, longitude, accuracy = null, isIpFallback 
   }
 }
 
+// Boîte de dialogue personnalisée FuelCoPilot (remplace window.alert() qui affiche l'URL https:// sur Android)
+function showAppAlert(message) {
+  let overlay = document.getElementById('app-custom-alert-overlay');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'app-custom-alert-overlay';
+    overlay.className = 'app-alert-overlay';
+    overlay.innerHTML = `
+      <div class="app-alert-dialog" role="alertdialog" aria-modal="true" aria-labelledby="app-alert-title">
+        <div class="app-alert-header">
+          <img src="icon.png" alt="FuelCoPilot" class="app-alert-icon">
+          <span class="app-alert-title" id="app-alert-title">FuelCo<span>Pilot</span></span>
+        </div>
+        <div class="app-alert-body" id="app-alert-body"></div>
+        <div class="app-alert-actions">
+          <button type="button" class="app-alert-ok-btn" id="app-alert-ok-btn">OK</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    const closeAlert = () => overlay.classList.remove('visible');
+    overlay.querySelector('#app-alert-ok-btn').addEventListener('click', closeAlert);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeAlert();
+    });
+  }
+  const bodyEl = overlay.querySelector('#app-alert-body');
+  if (bodyEl) bodyEl.textContent = message || '';
+  overlay.classList.add('visible');
+}
+
 let toastTimer = null;
 function showToast(msg, options = {}) {
   let toast = document.getElementById('app-toast');
@@ -9565,7 +9596,7 @@ function getChargeAdviceVoiceMsg() {
 
 function startGpsNavigation() {
   if (!activeRouteData) {
-    alert(t().alertMissingPoints || "Veuillez d'abord calculer un itinéraire.");
+    showAppAlert(t().alertMissingPoints || "Veuillez d'abord calculer un itinéraire.");
     return;
   }
 
@@ -9577,7 +9608,7 @@ function startGpsNavigation() {
   }
 
   if (!navigator.geolocation) {
-    alert("La géolocalisation n'est pas supportée par votre navigateur.");
+    showAppAlert("La géolocalisation n'est pas supportée par votre navigateur.");
     return;
   }
 
