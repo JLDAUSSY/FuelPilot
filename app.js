@@ -7163,7 +7163,8 @@ function renderCurrentRouteStations() {
     const pkBadgeLabel = cleanPk
       ? (isUK ? `${st.autoroute || defaultHw} • J${cleanPk}` : tr.kmMarker(st.autoroute || defaultHw, cleanPk))
       : (st.autoroute ? `${st.autoroute}` : defaultHw);
-    const remainingKm = Math.max(0, (st.distOnRoute - userProgressionKmOnRoute)).toFixed(1);
+    const activeProgKm = (isGpsNavActive || isDriveSimActive) ? userProgressionKmOnRoute : 0;
+    const remainingKm = Math.max(0, (st.distOnRoute - activeProgKm)).toFixed(1);
     const distCountdownText = tr.fromCurrentPos(remainingKm);
 
     const wazeUrl = `https://waze.com/ul?ll=${st.lat},${st.lon}&navigate=yes`;
@@ -9026,8 +9027,8 @@ function updateUserProgressionOnRoute(latitude, longitude) {
     offRouteConsecutiveCount = 0;
   }
 
-  // Corridor d'autoroute étendu (jusqu'à 3 km)
-  if (minDist <= 3.0) {
+  // Corridor d'autoroute étendu (jusqu'à 3 km) — uniquement en mode conduite actif ("Démarrer")
+  if (isGpsNavActive && minDist <= 3.0) {
     if (userProgressionKmOnRoute === 0) {
       userProgressionKmOnRoute = Math.max(0, currentKm);
     } else {
